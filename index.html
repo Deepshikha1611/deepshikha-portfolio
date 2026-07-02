@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Deepshikha Singh - Senior QA Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0B0E14;
+    --surface: #12171F;
+    --border: #1E2530;
+    --accent: #00D9A3;
+    --accent2: #7B61FF;
+    --accent3: #FF6B35;
+    --text: #E8ECF2;
+    --muted: #7A8699;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+    --display: 'Syne', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2.5rem;
+    background: rgba(11,14,20,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 7rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,217,163,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(123,97,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .name-accent { color: var(--accent); }
+  .hero-subtitle {
+    font-family: var(--display);
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    letter-spacing: -0.01em;
+  }
+  .hero-desc {
+    max-width: 600px;
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 3rem;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+  .stat-item { display: flex; flex-direction: column; }
+  .stat-num {
+    font-family: var(--display);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.75rem;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: #00f2b5; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* GRID BG */
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-left: 0.5rem;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .skill-card:hover { border-color: var(--accent); }
+  .skill-card-title {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .tag-accent { border-color: rgba(0,217,163,0.3); color: var(--accent); background: rgba(0,217,163,0.06); }
+  .tag-purple { border-color: rgba(123,97,255,0.3); color: #9B85FF; background: rgba(123,97,255,0.06); }
+  .tag-orange { border-color: rgba(255,107,53,0.3); color: #FF8C6B; background: rgba(255,107,53,0.06); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 1.5rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.4rem;
+    top: 0.35rem;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(0,217,163,0.5);
+  }
+  .timeline-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .timeline-date {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+  .timeline-company {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .timeline-location {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    opacity: 0.6;
+  }
+  .timeline-role {
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+  .timeline-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .timeline-bullets li {
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.65;
+  }
+  .timeline-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+    top: 0.05rem;
+  }
+  .timeline-bullets li strong { color: var(--text); }
+  .timeline-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1rem; }
+
+  /* ACHIEVEMENTS */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+  .achievement-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .achievement-card:hover { border-color: var(--accent2); }
+  .achievement-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+  }
+  .achievement-card:nth-child(2)::after { background: var(--accent2); }
+  .achievement-card:nth-child(3)::after { background: var(--accent3); }
+  .achievement-card:nth-child(4)::after { background: var(--accent); }
+  .achievement-num {
+    font-family: var(--display);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .achievement-card:nth-child(2) .achievement-num { color: #9B85FF; }
+  .achievement-card:nth-child(3) .achievement-num { color: #FF8C6B; }
+  .achievement-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* CERTS & EDUCATION */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .card-group-title {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .info-card-title {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+  .info-card-sub {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* CONTACT */
+  .contact-section {
+    text-align: center;
+    padding: 6rem 2.5rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .contact-section h2 {
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+  .contact-section p {
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    font-size: 1rem;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--border);
+    padding: 0.7rem 1.25rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* DIVIDER */
+  .full-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  @media (max-width: 700px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1rem; }
+    .hero, section { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .hero-stats { gap: 1.75rem; }
+    .two-col { grid-template-columns: 1fr; }
+    .contact-section { padding: 4rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DS / QA</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://github.com/Deepshikha1611" target="_blank" style="color:var(--accent)">GitHub ↗</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Berlin, Germany · Open to opportunities</div>
+    <h1>Deepshikha<br><span class="name-accent">Singh</span></h1>
+    <p class="hero-subtitle">Senior QA Specialist &amp; Test Automation Engineer</p>
+    <p class="hero-desc">
+      9+ years building test systems and automation frameworks across healthcare, FinTech, SaaS, and SAP - not just executing tests. Specialising in Playwright, WebdriverIO, Cypress, and CI/CD-integrated quality engineering that ships with confidence.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">9+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">95%</span>
+        <span class="stat-label">API Coverage Achieved</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">40%</span>
+        <span class="stat-label">Regression Effort Reduced</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Industry Domains</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">↓ Get in Touch</a>
+      <a href="#experience" class="btn btn-outline">View Experience</a>
+    </div>
+  </div>
+</div>
+
+<hr class="full-divider" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-title">Test Automation</div>
+      <div class="skill-tags">
+        <span class="tag tag-accent">Playwright</span>
+        <span class="tag tag-accent">WebdriverIO</span>
+        <span class="tag tag-accent">Cypress</span>
+        <span class="tag tag-accent">Selenium</span>
+        <span class="tag tag-accent">Appium</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Programming Languages</div>
+      <div class="skill-tags">
+        <span class="tag tag-purple">TypeScript</span>
+        <span class="tag tag-purple">JavaScript</span>
+        <span class="tag tag-purple">Java</span>
+        <span class="tag tag-purple">Python</span>
+        <span class="tag tag-purple">SQL</span>
+        <span class="tag tag-purple">Shell</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">CI/CD &amp; DevOps</div>
+      <div class="skill-tags">
+        <span class="tag tag-orange">GitLab CI/CD</span>
+        <span class="tag tag-orange">GitHub Actions</span>
+        <span class="tag tag-orange">Azure DevOps</span>
+        <span class="tag tag-orange">Jenkins</span>
+        <span class="tag tag-orange">Docker</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">API &amp; Performance</div>
+      <div class="skill-tags">
+        <span class="tag">Postman</span>
+        <span class="tag">Rest-Assured</span>
+        <span class="tag">Swagger</span>
+        <span class="tag">JMeter</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Test Frameworks</div>
+      <div class="skill-tags">
+        <span class="tag">Cucumber (BDD)</span>
+        <span class="tag">Mocha/Chai</span>
+        <span class="tag">JUnit</span>
+        <span class="tag">Allure Reports</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Methodologies &amp; Domains</div>
+      <div class="skill-tags">
+        <span class="tag">Agile/Scrum</span>
+        <span class="tag">BDD / TDD</span>
+        <span class="tag">Shift-Left Testing</span>
+        <span class="tag">GDPR</span>
+        <span class="tag">WCAG</span>
+        <span class="tag">Healthcare</span>
+        <span class="tag">FinTech</span>
+        <span class="tag">SAP ERP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider" />
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-date">Sep 2025 - Mar 2026</span>
+        <span class="timeline-company">Compu Group Medical AG</span>
+        <span class="timeline-location">Berlin, Germany</span>
+      </div>
+      <div class="timeline-role">Senior Test Automation Specialist - CGM Praxis <span style="font-size:0.75rem;color:var(--muted);font-family:var(--mono)">(Fixed-Term Contract)</span></div>
+      <ul class="timeline-bullets">
+        <li>Architected a scalable <strong>WebdriverIO (JS/Node.js)</strong> framework using Page Object Model for complex regulated medical workflows.</li>
+        <li>Designed automation strategies aligned with the <strong>test pyramid model</strong>, balancing API, integration, and UI-level coverage.</li>
+        <li>Integrated regression suites into <strong>GitLab CI/CD</strong> pipelines with parallel execution across DEV/QA/Production environments.</li>
+        <li>Validated REST endpoints, schemas, and auth flows via <strong>Swagger and Postman</strong>; used <strong>SQL</strong> to verify backend data integrity across database layers.</li>
+        <li>Mentored QA engineers on exploratory testing and defect triage; participated in code reviews for testability and automation stability.</li>
+        <li>Leveraged <strong>AI tools (Claude, ChatGPT)</strong> for test case generation, edge case identification, and scaffolding.</li>
+      </ul>
+      <div class="timeline-tags">
+        <span class="tag tag-accent">WebdriverIO</span>
+        <span class="tag tag-purple">GitLab CI/CD</span>
+        <span class="tag">Jira / Zephyr</span>
+        <span class="tag">Swagger</span>
+        <span class="tag">Healthcare</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-date">Mar 2024 - Mar 2025</span>
+        <span class="timeline-company">Cognita GmbH</span>
+        <span class="timeline-location">Berlin, Germany</span>
+      </div>
+      <div class="timeline-role">Senior Quality Engineer - BlueReport Platform</div>
+      <ul class="timeline-bullets">
+        <li>Designed <strong>Playwright + TypeScript</strong> automation frameworks validating critical user journeys and backend APIs.</li>
+        <li>Acted as QA Lead for a SaaS platform, owning end-to-end quality strategy across multiple feature releases.</li>
+        <li>Improved defect resolution turnaround time by <strong>25%</strong> via structured defect lifecycle management in TestRail and JIRA.</li>
+        <li>Led cross-browser, cross-device validation for enterprise applications across multiple mobile OS versions.</li>
+      </ul>
+      <div class="timeline-tags">
+        <span class="tag tag-accent">Playwright</span>
+        <span class="tag tag-purple">TypeScript</span>
+        <span class="tag">TestRail</span>
+        <span class="tag">JIRA</span>
+        <span class="tag">SaaS</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-date">Sep 2022 - Sep 2023</span>
+        <span class="timeline-company">Optimum InfoSolutions</span>
+        <span class="timeline-location">Bengaluru, India</span>
+      </div>
+      <div class="timeline-role">Senior QA Engineer - Mashreq Bank Project</div>
+      <ul class="timeline-bullets">
+        <li>Developed <strong>Cypress</strong>-based end-to-end test frameworks achieving <strong>95% test coverage</strong> for critical financial microservices APIs.</li>
+        <li>Built <strong>Appium</strong>-based mobile UI automation validating core workflows across Android and iOS devices.</li>
+        <li>Ensured full <strong>GDPR compliance</strong> across all data handling flows; reduced defect leakage by 20% via rigorous API testing.</li>
+        <li>Applied BDD with Cucumber and shift-left practices embedded from story grooming through implementation.</li>
+      </ul>
+      <div class="timeline-tags">
+        <span class="tag tag-accent">Cypress</span>
+        <span class="tag tag-accent">Appium</span>
+        <span class="tag">Cucumber BDD</span>
+        <span class="tag">GDPR</span>
+        <span class="tag">FinTech</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-date">May 2022 - Aug 2022</span>
+        <span class="timeline-company">NTT Data</span>
+        <span class="timeline-location">Bengaluru, India</span>
+      </div>
+      <div class="timeline-role">Automation &amp; Data Insights Engineer - Insightsfirst <span style="font-size:0.75rem;color:var(--muted);font-family:var(--mono)">(Fixed-Term Contract)</span></div>
+      <ul class="timeline-bullets">
+        <li>Implemented <strong>Python-based</strong> automated validation scripts for data pipelines, boosting data accuracy by 20%.</li>
+        <li>Orchestrated <strong>Docker-based</strong> isolated environments for microservices, increasing test suite stability by 15%.</li>
+        <li>Integrated test suites into <strong>Azure DevOps and GitLab CI/CD</strong> with parallel execution and automated reporting.</li>
+      </ul>
+      <div class="timeline-tags">
+        <span class="tag tag-purple">Python</span>
+        <span class="tag tag-orange">Docker</span>
+        <span class="tag">Azure DevOps</span>
+        <span class="tag">Cypress</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-date">Oct 2020 - Apr 2022</span>
+        <span class="timeline-company">Oracle</span>
+        <span class="timeline-location">Bengaluru, India</span>
+      </div>
+      <div class="timeline-role">Quality Engineering Specialist - Oracle Insurance Suite</div>
+      <ul class="timeline-bullets">
+        <li>Designed and executed <strong>150+ REST and UI test cases</strong> using Selenium and JUnit, achieving 90% automation coverage.</li>
+        <li>Performed <strong>WCAG 2.1 accessibility testing</strong> ensuring compliant UX across all customer-facing interfaces.</li>
+        <li>Led UAT cycles, triaging and resolving 50+ high-priority defects via HP ALM with live stakeholder feedback sessions.</li>
+      </ul>
+      <div class="timeline-tags">
+        <span class="tag tag-accent">Selenium</span>
+        <span class="tag">JUnit</span>
+        <span class="tag">HP ALM</span>
+        <span class="tag">WCAG</span>
+        <span class="tag">Insurance</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-date">Jan 2018 - Oct 2020</span>
+        <span class="timeline-company">Tata Consultancy Services</span>
+        <span class="timeline-location">Bengaluru, India</span>
+      </div>
+      <div class="timeline-role">Test Automation Engineer - SAP Digital Manufacturing Cloud</div>
+      <ul class="timeline-bullets">
+        <li>Automated SAP UI and backend validations using <strong>Selenium + Java + Cucumber (BDD)</strong>, reducing manual regression effort by <strong>40%</strong>.</li>
+        <li>Validated SAP Fiori/UI5 applications for UI controls, authorisation roles, and cross-browser compatibility.</li>
+        <li>Executed performance and load testing using SUPA under high-volume transaction scenarios.</li>
+      </ul>
+      <div class="timeline-tags">
+        <span class="tag tag-accent">Selenium</span>
+        <span class="tag tag-purple">Java</span>
+        <span class="tag">Cucumber BDD</span>
+        <span class="tag">SAP Fiori</span>
+        <span class="tag">SAP ERP</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-date">Aug 2015 - Dec 2017</span>
+        <span class="timeline-company">Syntel Pvt Ltd</span>
+        <span class="timeline-location">Chennai, India</span>
+      </div>
+      <div class="timeline-role">Backend Software Engineer - FedEx Office Print Online</div>
+      <ul class="timeline-bullets">
+        <li>Built and maintained <strong>Java-based backend services</strong> improving document processing speed by 20%.</li>
+        <li>Developed PL/SQL stored procedures for job queuing and batch operations, reducing query time by 15%.</li>
+        <li>Executed comprehensive API integration tests ensuring <strong>100% endpoint coverage</strong> and zero critical defects at release.</li>
+      </ul>
+      <div class="timeline-tags">
+        <span class="tag tag-purple">Java</span>
+        <span class="tag">PL/SQL</span>
+        <span class="tag">Postman</span>
+        <span class="tag">Backend</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="full-divider" />
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Measurable Impact</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="achievements-grid">
+    <div class="achievement-card">
+      <div class="achievement-num">40%</div>
+      <div class="achievement-desc">Reduction in manual regression effort via Selenium + Cucumber BDD automation library at TCS / SAP</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-num">95%</div>
+      <div class="achievement-desc">Test coverage achieved for critical financial APIs at Mashreq Bank with full GDPR compliance</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-num">25%</div>
+      <div class="achievement-desc">Improvement in defect resolution turnaround at Cognita GmbH through structured defect lifecycle management</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-num">20%</div>
+      <div class="achievement-desc">Reduction in defect leakage through rigorous API validation; processing speed gains at FedEx backend services</div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider" />
+
+<!-- EDUCATION & CERTS -->
+<section id="education">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Education &amp; Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="two-col">
+    <div>
+      <div class="card-group-title">Education</div>
+      <div class="info-card">
+        <div class="info-card-title">M.Sc. Computer Science - Big Data &amp; AI</div>
+        <div class="info-card-sub">SRH Hochschule Berlin, Germany · 2023 - 2025</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">B.E. Information Technology</div>
+        <div class="info-card-sub">Pune University, India · 2010 - 2014</div>
+      </div>
+    </div>
+    <div>
+      <div class="card-group-title">Certifications &amp; Languages</div>
+      <div class="info-card">
+        <div class="info-card-title">ISTQB Certified Tester</div>
+        <div class="info-card-sub">International Software Testing Qualifications Board</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">Oracle Certified Java Programmer</div>
+        <div class="info-card-sub">Oracle Corporation</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">Microsoft Azure Fundamentals</div>
+        <div class="info-card-sub">Microsoft · AZ-900</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">Languages</div>
+        <div class="info-card-sub">English (Professional) · Hindi (Native) · German B1 (Learning)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<hr class="full-divider" />
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Open Source Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card featured">
+      <div class="project-header">
+        <div class="project-icon">🧠</div>
+        <div class="project-links">
+          <a href="https://github.com/Deepshikha1611/Llama_Bias_detection" target="_blank" class="project-link-btn">View on GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-label">MSc Thesis · AI / ML Research · Python · LLM</div>
+      <h3 class="project-title">MSc Thesis: AI Bias Detection in LLMs using Llama 3.2</h3>
+      <p class="project-desc">
+        Master's thesis research at SRH Hochschule Berlin implementing a bias detection pipeline using Meta's Llama 3.2 Instruct model to classify and analyse bias in LLM outputs. Applies QA test analysis principles to AI quality evaluation - an emerging and highly valued skill in the industry. Built with Python and Jupyter, covering data preprocessing, model fine-tuning, classification, and results analysis.
+      </p>
+      <div class="project-features">
+        <div class="project-feature">✓ Llama 3.2 Instruct fine-tuning</div>
+        <div class="project-feature">✓ End-to-end bias classification pipeline</div>
+        <div class="project-feature">✓ AI quality assurance methodology</div>
+        <div class="project-feature">✓ MSc Thesis - SRH Berlin 2024-2025</div>
+      </div>
+      <div class="skill-tags" style="margin-top:1rem;">
+        <span class="tag tag-purple">Python</span>
+        <span class="tag">Jupyter Notebook</span>
+        <span class="tag tag-accent">LLM / AI Quality</span>
+        <span class="tag">Llama 3.2</span>
+        <span class="tag">Bias Detection</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">⚡</div>
+        <div class="project-links">
+          <a href="https://github.com/Deepshikha1611/playwright_task" target="_blank" class="project-link-btn">View on GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-label">QA Automation · TypeScript · WebdriverIO</div>
+      <h3 class="project-title">WebdriverIO Automation Framework (Sauce Demo)</h3>
+      <p class="project-desc">
+        Production-grade QA automation framework built with TypeScript and WebdriverIO using Page Object Model. Implements end-to-end login and shopping cart test suites with Allure HTML reporting and a one-command shell script for full test execution with report generation.
+      </p>
+      <div class="project-features">
+        <div class="project-feature">✓ Page Object Model architecture</div>
+        <div class="project-feature">✓ Allure HTML reports</div>
+        <div class="project-feature">✓ TypeScript strict config</div>
+        <div class="project-feature">✓ Login + Cart full coverage</div>
+      </div>
+      <div class="skill-tags" style="margin-top:1rem;">
+        <span class="tag tag-accent">WebdriverIO</span>
+        <span class="tag tag-purple">TypeScript</span>
+        <span class="tag">Mocha</span>
+        <span class="tag">Allure Reports</span>
+        <span class="tag tag-orange">Shell Scripting</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🔁</div>
+        <div class="project-links">
+          <a href="https://github.com/Deepshikha1611/wi-assignment-cypress" target="_blank" class="project-link-btn">View on GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-label">E2E Automation · Cypress · CI/CD</div>
+      <h3 class="project-title">Cypress E2E Suite - Workerbase Automation Hub</h3>
+      <p class="project-desc">
+        Cypress test suite validating Work Instruction Assignment workflows within the Workerbase Automation Hub SaaS platform. Includes a GitHub Actions CI/CD pipeline for automated test execution on every push - demonstrating real-world pipeline integration skills.
+      </p>
+      <div class="project-features">
+        <div class="project-feature">✓ GitHub Actions CI/CD pipeline</div>
+        <div class="project-feature">✓ Automated on every push</div>
+        <div class="project-feature">✓ Work instruction flow coverage</div>
+      </div>
+      <div class="skill-tags" style="margin-top:1rem;">
+        <span class="tag tag-accent">Cypress</span>
+        <span class="tag tag-purple">JavaScript</span>
+        <span class="tag tag-orange">GitHub Actions</span>
+        <span class="tag">CI/CD</span>
+      </div>
+    </div>
+
+  </div>
+  <div style="text-align:center;margin-top:2rem;">
+    <a href="https://github.com/Deepshikha1611" target="_blank" class="btn btn-outline" style="display:inline-flex;">View All Repositories on GitHub ↗</a>
+  </div>
+</section>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .project-card.featured { border-color: rgba(0,217,163,0.25); }
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+  }
+  .project-icon { font-size: 1.5rem; }
+  .project-link-btn {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid rgba(0,217,163,0.3);
+    padding: 0.3rem 0.75rem;
+    border-radius: 3px;
+    transition: all 0.2s;
+  }
+  .project-link-btn:hover { background: rgba(0,217,163,0.1); }
+  .project-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+  }
+  .project-title {
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.75rem;
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  .project-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .project-feature {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+</style>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <h2>Let's build quality<br><span style="color:var(--accent)">together.</span></h2>
+  <p>Open to Senior QA / Test Automation roles in Berlin or remote. Let's talk about how I can bring robust quality engineering to your team.</p>
+  <div class="contact-links">
+    <a href="mailto:singh.deepshikha165@gmail.com" class="contact-link">✉ singh.deepshikha165@gmail.com</a>
+    <a href="tel:+4917976301740" class="contact-link">✆ +49 179 763 0174</a>
+    <a href="https://linkedin.com/in/deepshikha-singh-276b6620a" target="_blank" class="contact-link">↗ LinkedIn</a>
+  </div>
+</div>
+
+<footer>
+  © 2026 Deepshikha Singh · Senior QA Specialist · Berlin, Germany
+</footer>
+
+</body>
+</html>
